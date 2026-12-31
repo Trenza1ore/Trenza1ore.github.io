@@ -38,6 +38,11 @@ theme = 'hugo-theme'
     name = "GitCode API"
     url = "/gitcode-api/"
     weight = 5
+  [[menu.main]]
+    identifier = "bioshock3d"
+    name = "BioShock 3D"
+    url = "/bioshock3d/"
+    weight = 6
 
 [markup]
   [markup.highlight]

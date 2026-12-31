@@ -111,6 +111,8 @@ body {
 }
 
 .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
     display: flex;
     list-style: none;
     gap: var(--space-lg);
@@ -252,6 +254,8 @@ body {
 }
 
 .hero-buttons {
+    flex-wrap: wrap;
+    align-items: center;
     display: flex;
     gap: var(--space-md);
 }
@@ -265,6 +269,16 @@ body {
     transition: all 0.3s ease;
     border: none;
     cursor: pointer;
+}
+
+.btn.bioshock-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.bioshock-button img {
+    border-radius: 5px;
 }
 
 .btn-primary {

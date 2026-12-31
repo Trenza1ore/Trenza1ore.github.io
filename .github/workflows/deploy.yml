@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "BioShock 3D release (blank for latest stable)"
+        type: string
+        required: false
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -22,6 +29,8 @@ defaults:
 
 jobs:
   build:
+    outputs:
+      ready: ${{ steps.game.outputs.ready }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -52,7 +61,14 @@ jobs:
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
             --theme hugo-theme
       
+      - name: Copy verified BioShock 3D release after minification
+        id: game
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bash .github/bioshock3d.sh
+
       - name: Upload artifact
+        if: steps.game.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
@@ -63,7 +79,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.ready == 'true'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

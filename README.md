@@ -161,3 +161,20 @@ The site tracks how many easter eggs you've found:
 11. **Easter Egg Indicator** - Appears after 30s (not counted)
 
 **Total Activatable Easter Eggs: 10**
+## BioShock 3D
+
+Pages copies the latest stable single-file release into `/bioshock3d/` after Hugo runs.
+For local testing, run `bash .github/bioshock3d.sh` after building with Hugo and serve
+the public directory. An hourly check skips deployment when the digest matches.
+
+Merge the website workflow first. For immediate updates, create a fine-grained
+GitHub token scoped to Trenza1ore/Trenza1ore.github.io with Actions read/write
+and save it as the Actions secret WEBSITE_ACTIONS_TOKEN in
+BioShock3D/Bioshock-3D-in-Browser. The release workflow dispatches deploy.yml
+on main after all uploads succeed. Run Deploy Hugo site to Pages manually to retry.
+
+To deploy an existing release without rebuilding or uploading assets, run
+**Build and release** in the game repository with a version like `1.5.1` or
+`v1.5.1`. This requires WEBSITE_ACTIONS_TOKEN. Check the website's Pages run
+for deployment status. The selection lasts until the next stable release.
+To return early, run the website workflow with the version left blank.
